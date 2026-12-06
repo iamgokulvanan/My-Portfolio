@@ -89,8 +89,8 @@ nav a:hover{opacity:1}nav a.on{border-color:var(--ac);opacity:1}
 .md{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.65);display:none;place-items:center;padding:1.5rem}.md.open{display:grid}.md>div{background:var(--bg);border:1px solid var(--ln);padding:1.4rem;max-width:860px;max-height:92vh;overflow:auto;width:100%;border-radius:10px}.md img{width:100%;height:auto;display:block;margin-bottom:1rem;border:1px solid var(--ln);background:#f4efe8}
 /* contact */
 .ci{display:flex;gap:1rem;align-items:center;margin-bottom:1.4rem}.ci i{width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;flex:none}.ci svg{width:21px;height:21px;fill:none;stroke:var(--tx);stroke-width:1.6}.ci b{display:block;font-weight:500}.ci span{color:var(--mut);font-size:.9rem}
-form{display:grid;gap:.9rem}input[type=text],input[type=email],textarea{width:100%;padding:.95rem 1.1rem;background:var(--card);border:1px solid var(--ln);color:var(--tx);border-radius:8px;font:inherit}input::placeholder,textarea::placeholder{color:var(--mut)}
-#st{min-height:1.4rem;color:var(--ac);font-size:.9rem}
+form{display:grid;gap:.9rem}input[type=text],input[type=email],textarea{width:100%;padding:.95rem 1.1rem;background:var(--card);border:1px solid var(--ln);color:var(--tx);border-radius:8px;font:inherit;transition:border-color .2s}input::placeholder,textarea::placeholder{color:var(--mut)}[aria-invalid="true"]{border-color:#c94a4a!important}.pill:disabled{opacity:.6;cursor:not-allowed}
+#st{min-height:1.4rem;color:var(--ac);font-size:.9rem;line-height:1.5}#st.ok{color:#2e8b57}#st.err{color:#c94a4a}#st .fb-btn{margin-top:.6rem}
 footer{text-align:center;padding:2rem 6vw;font-size:.82rem;color:var(--mut);border-top:1px solid var(--ln);background:var(--bg)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.bar,.introgv{display:none}}
@@ -150,7 +150,7 @@ footer{text-align:center;padding:2rem 6vw;font-size:.82rem;color:var(--mut);bord
 <div class="ci"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><div><b>Email</b><span><a href="mailto:iamgokulvanan@gmail.com">iamgokulvanan@gmail.com</a></span></div></div>
 <div class="ci"><i><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b>Location</b><span>Coimbatore, Tamil Nadu, India</span></div></div>
 <p style="color:var(--tx);margin:2rem 0 .6rem">Follow Me</p><div class="ico" id="ico2"></div></div>
-<form id="f" novalidate><label class="sr" style="position:absolute;left:-9999px" for="fn">Your name</label><input type="text" id="fn" placeholder="Your Name" autocomplete="name"><label style="position:absolute;left:-9999px" for="fe">Your email</label><input type="email" id="fe" placeholder="Your Email" autocomplete="email"><label style="position:absolute;left:-9999px" for="fm">Your message</label><textarea id="fm" rows="5" placeholder="Your Message"></textarea><button class="pill f mag" type="submit" style="justify-content:center">Send Message <span aria-hidden="true">→</span></button><div id="st" role="status"></div></form>
+<form id="f" novalidate><label class="sr" style="position:absolute;left:-9999px" for="fn">Your name</label><input type="text" id="fn" name="name" placeholder="Your Name" autocomplete="name" required><label style="position:absolute;left:-9999px" for="fe">Your email</label><input type="email" id="fe" name="email" placeholder="Your Email" autocomplete="email" required><label style="position:absolute;left:-9999px" for="fm">Your message</label><textarea id="fm" name="message" rows="5" placeholder="Your Message" required></textarea><input type="text" id="fh" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="pill f mag" id="fs" type="submit" style="justify-content:center">Send Message <span aria-hidden="true">→</span></button><div id="st" role="status" aria-live="polite"></div></form>
 </div></div></section>
 </main>
 <footer>© 2026 Gokul Vanan. All rights reserved. ♥</footer>
@@ -204,8 +204,48 @@ function closeM(){$('#md').classList.remove('open');if(last)last.focus()}$('#md'
 pills('#cf',['All','Academic','Industry','Other'],function(){return cf},function(c){cf=c;ci=0;drawC()});$('#va').onclick=function(){all=!all;drawC()};drawC();
 addEventListener('keydown',function(e){if(e.key==='Escape'){closeP();closeM()}});
 /* contact */
-$('#f').onsubmit=function(e){e.preventDefault();var n=$('#fn').value.trim(),m=$('#fe').value.trim(),b=$('#fm').value.trim();if(!n||!/^\S+@\S+\.\S+$/.test(m)||!b){$('#st').textContent='Enter your name, a valid email and a message.';return}
-location.href='mailto:iamgokulvanan@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(b+'\n\n'+n+' ('+m+')');$('#st').textContent='Your email app should open with the message ready to send.'};
+(function(){
+var CONTACT_EMAIL='iamgokulvanan@gmail.com',FORMSUBMIT_URL='https://formsubmit.co/ajax/'+CONTACT_EMAIL;
+var f=$('#f'),fn=$('#fn'),fe=$('#fe'),fm=$('#fm'),fh=$('#fh'),fs=$('#fs'),st=$('#st'),sending=false;
+var btnIdle='Send Message <span aria-hidden="true">→</span>';
+function isEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function setStatus(msg,cls,mailtoArgs){
+st.className=cls||'';st.textContent=msg;
+if(mailtoArgs){st.appendChild(document.createElement('br'));var a=document.createElement('a');a.className='pill fb-btn';a.textContent='Send via Email App →';a.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Portfolio message from '+mailtoArgs.n)+'&body='+encodeURIComponent(mailtoArgs.b+'\n\nFrom: '+mailtoArgs.n+' ('+mailtoArgs.m+')');st.appendChild(a)}
+}
+[fn,fe,fm].forEach(function(el){el.addEventListener('input',function(){if(el.getAttribute('aria-invalid')==='true')el.removeAttribute('aria-invalid')})});
+f.onsubmit=function(e){
+e.preventDefault();if(sending)return;
+var n=fn.value.trim(),m=fe.value.trim(),b=fm.value.trim();
+fn.setAttribute('aria-invalid',!n);fe.setAttribute('aria-invalid',!isEmail(m));fm.setAttribute('aria-invalid',!b);
+if(!n||!isEmail(m)||!b){setStatus('Please enter your name, a valid email address, and a message.','err');(!n?fn:!isEmail(m)?fe:fm).focus();return}
+if(fh&&fh.value){f.reset();setStatus('Message sent! Thank you — I will get back to you soon.','ok');return}
+if(location.protocol==='file:'){setStatus('Direct sending requires hosting over http:// or https:// (e.g. GitHub Pages or Vercel). You can still send via your email app:','err',{n:n,m:m,b:b});return}
+sending=true;fs.disabled=true;fs.textContent='Sending…';setStatus('Sending your message…','');
+fetch(FORMSUBMIT_URL,{
+method:'POST',
+headers:{'Content-Type':'application/json','Accept':'application/json'},
+body:JSON.stringify({name:n,email:m,message:b,_subject:'New Portfolio Message from '+n,_replyto:m,_template:'table',_captcha:'false',_url:location.href})
+}).then(function(r){
+return r.json().catch(function(){return {}}).then(function(d){
+if(r.ok&&(d.success===true||d.success==='true'||d.success==='success')){
+f.reset();[fn,fe,fm].forEach(function(el){el.removeAttribute('aria-invalid')});
+setStatus('Message sent! Thank you, '+n+' — your details have been emailed to me.','ok');
+return;
+}
+if(d.message&&/activat/i.test(d.message)){
+setStatus('One-time setup needed: FormSubmit sent an activation email to '+CONTACT_EMAIL+'. Open that email and click "Activate Form" to receive messages directly.', 'err', {n:n,m:m,b:b});
+return;
+}
+throw new Error(d.message||'send_failed');
+});
+}).catch(function(){
+setStatus('Could not send directly right now. Please try again or send via your email app:','err',{n:n,m:m,b:b});
+}).finally(function(){
+sending=false;fs.disabled=false;fs.innerHTML=btnIdle;
+});
+};
+})();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 if(!RM&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.mag').forEach(function(el){el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();el.style.transform='translate('+(e.clientX-r.left-r.width/2)*.18+'px,'+(e.clientY-r.top-r.height/2)*.25+'px)'});el.addEventListener('mouseleave',function(){el.style.transform=''})})}
 if(!RM&&window.gsap){var tl=gsap.timeline({defaults:{ease:'power3.inOut'}});tl.from('#ig',{opacity:0,scale:.85,duration:.9}).to('#ig',{opacity:0,duration:.4,delay:.3}).to('#bt',{yPercent:-100,duration:1},'-=.1').to('#bb',{yPercent:100,duration:1},'<').from('.hero h1 b',{yPercent:110,duration:.9,ease:'power3.out'},'-=.5')}
