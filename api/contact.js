@@ -16,14 +16,16 @@ module.exports = async function handler(req, res) {
   if (req.method === 'GET') {
     let formsubmitReachable = false;
     let formsubmitStatus = null;
+    let cfMitigated = null;
     try {
       const probe = await fetchWithTimeout(
         'https://formsubmit.co/',
-        { method: 'HEAD', headers: { 'User-Agent': 'Mozilla/5.0' } },
-        5000
+        { method: 'GET', headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36' } },
+        6000
       );
       formsubmitStatus = probe.status;
-      formsubmitReachable = probe.status < 500;
+      cfMitigated = probe.headers.get('cf-mitigated');
+      formsubmitReachable = probe.status < 400;
     } catch (err) {
       formsubmitStatus = err.name === 'AbortError' ? 'timeout' : err.message;
     }
@@ -32,6 +34,7 @@ module.exports = async function handler(req, res) {
       hasWeb3Forms: Boolean(process.env.WEB3FORMS_KEY),
       formsubmitReachable,
       formsubmitStatus,
+      cfMitigated,
     });
   }
 
@@ -91,7 +94,7 @@ module.exports = async function handler(req, res) {
           Accept: 'application/json',
           Origin: 'https://iamgokulvanan-portfolio.vercel.app',
           Referer: 'https://iamgokulvanan-portfolio.vercel.app/',
-          'User-Agent': 'Mozilla/5.0 (compatible; PortfolioContact/1.0)',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
         },
         body: JSON.stringify({
           name,
