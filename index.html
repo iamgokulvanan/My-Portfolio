@@ -6,7 +6,7 @@
 <title>Gokul Vanan A | Full Stack Web Developer & UI/UX Designer</title>
 <meta name="description" content="Portfolio of Gokul Vanan A: B.Tech IT student, Full Stack Web Developer, and UI/UX Designer building modern web and AI applications.">
 <meta property="og:title" content="Gokul Vanan – Creating Beyond Limits.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5efe7;--bg2:#ebe1d4;--card:rgba(255,255,255,.6);--tx:#231a12;--mut:#66574a;--ac:#8a5a2b;--on:#fff8ef;--ln:rgba(35,26,18,.18);--fd:'Cinzel','Trajan Pro',Georgia,serif;--fb:'Jost',system-ui,sans-serif;--fs:'Cormorant Garamond',Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -57,8 +57,11 @@ nav a:hover{opacity:1}nav a.on{border-color:var(--ac);opacity:1}
 .ico{display:flex;gap:.9rem}.ico a{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;transition:background .3s}.ico a:hover{background:color-mix(in srgb,var(--ac) 18%,transparent)}.ico svg{width:19px;height:19px}
 .cn{text-align:right}.cn i{display:block;height:1px;width:100px;margin:.5rem 0 0 auto;background:var(--ln);position:relative}.cn i b{position:absolute;left:0;top:0;height:1px;background:var(--ac);width:16%;transition:width .4s}
 @media(max-width:700px){.cn,.sd span{display:none}}
-.bar{position:fixed;left:0;right:0;height:50vh;background:#000;z-index:100;pointer-events:none}.bar.t{top:0}.bar.b{bottom:0}
-.introgv{position:fixed;inset:0;z-index:101;display:grid;place-items:center;pointer-events:none;font:500 clamp(5rem,20vw,12rem) var(--fd);color:#fff}
+.bar{position:fixed;left:0;right:0;height:50vh;background:#000;z-index:100;pointer-events:none;will-change:transform;transition:transform .54s cubic-bezier(.76,0,.24,1)}.bar.t{top:0}.bar.b{bottom:0}
+.bar.t.go{transform:translate3d(0,-100%,0)}.bar.b.go{transform:translate3d(0,100%,0)}
+.introgv{position:fixed;inset:0;z-index:101;display:grid;place-items:center;pointer-events:none;font:500 clamp(5rem,20vw,12rem) var(--fd);color:#fff;will-change:transform,opacity;animation:gvIn .26s cubic-bezier(.22,1,.36,1) both;transition:opacity .22s ease,transform .24s cubic-bezier(.22,1,.36,1)}.introgv.go{opacity:0;transform:scale(1.04)}
+@keyframes gvIn{from{opacity:.15;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+html.intro-wait .hero h1 b{transform:translate3d(0,110%,0)}.hero h1 b{transition:transform .55s cubic-bezier(.22,1,.36,1)}
 /* about */
 .two{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center}@media(max-width:820px){.two{grid-template-columns:1fr;gap:2.5rem}}
 .sig{font:italic 500 1.9rem var(--fs);letter-spacing:0;color:var(--ac);margin:1.2rem 0 2rem}
@@ -162,8 +165,7 @@ footer{text-align:center;padding:2rem 6vw;font-size:.82rem;color:var(--mut);bord
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ot"><button class="pill x" id="oc">Close</button><div class="wrap" id="ob"></div></div>
 <div class="md" id="md" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mt"><div id="mb2"></div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},RM=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement,last;
@@ -257,9 +259,9 @@ sending=false;fs.disabled=false;fs.innerHTML=btnIdle;
 })();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 if(!RM&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.mag').forEach(function(el){el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();el.style.transform='translate('+(e.clientX-r.left-r.width/2)*.18+'px,'+(e.clientY-r.top-r.height/2)*.25+'px)'});el.addEventListener('mouseleave',function(){el.style.transform=''})})}
-if(!RM&&window.gsap){var tl=gsap.timeline({defaults:{ease:'power3.inOut'}});tl.from('#ig',{opacity:0,scale:.85,duration:.9}).to('#ig',{opacity:0,duration:.4,delay:.3}).to('#bt',{yPercent:-100,duration:1},'-=.1').to('#bb',{yPercent:100,duration:1},'<').from('.hero h1 b',{yPercent:110,duration:.9,ease:'power3.out'},'-=.5')}
+if(!RM){root.classList.add('intro-wait');setTimeout(function(){var ig=$('#ig'),bt=$('#bt'),bb=$('#bb');if(ig)ig.classList.add('go');setTimeout(function(){if(bt)bt.classList.add('go');if(bb)bb.classList.add('go');root.classList.remove('intro-wait');setTimeout(function(){[ig,bt,bb].forEach(function(el){if(el)el.style.display='none'})},580)},90)},270)}else{['#ig','#bt','#bb'].forEach(function(s){var el=$(s);if(el)el.style.display='none'})}
 /* 3D: golden-hour bokeh */
-var cv=$('#c3');
+function init3D(){var cv=$('#c3');
 if(window.THREE){try{
 var R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
 var S=new THREE.Scene(),Cm=new THREE.PerspectiveCamera(50,1,.1,100);Cm.position.z=7;
@@ -282,7 +284,8 @@ if(!RM){[[bk1,.15],[bk2,.25],[dust,.12]].forEach(function(l){var a=l[0].geometry
 streak.material.opacity=(streak.userData.b||.3)*(.75+.25*Math.sin(t*.8));glow.scale.setScalar(1+.04*Math.sin(t*.5));
 Cm.position.x+=(mx*.7-Cm.position.x)*.03;Cm.position.y+=(-my*.4-Cm.position.y)*.03;Cm.position.z=7+Math.sin(t*.2)*.35;Cm.lookAt(0,0,0)}
 R.render(S,Cm)}
-loop()}catch(e){}}
+loop()}catch(e){}}}
+if(window.THREE){init3D()}else{addEventListener('DOMContentLoaded',init3D)}
 })();
 </script>
 </body>
