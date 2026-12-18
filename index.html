@@ -95,7 +95,7 @@ html.intro-wait .hero h1 b{transform:translate3d(0,110%,0)}.hero h1 b{transition
 /* contact */
 .ci{display:flex;gap:1rem;align-items:center;margin-bottom:1.4rem}.ci i{width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;flex:none}.ci svg{width:21px;height:21px;fill:none;stroke:var(--tx);stroke-width:1.6}.ci b{display:block;font-weight:500}.ci span{color:var(--mut);font-size:.9rem}
 form{display:grid;gap:.9rem}input[type=text],input[type=email],textarea{width:100%;padding:.95rem 1.1rem;background:var(--card);border:1px solid var(--ln);color:var(--tx);border-radius:8px;font:inherit;transition:border-color .2s}input::placeholder,textarea::placeholder{color:var(--mut)}[aria-invalid="true"]{border-color:#c94a4a!important}.pill:disabled{opacity:.6;cursor:not-allowed}
-#st{min-height:1.4rem;color:var(--ac);font-size:.9rem;line-height:1.5;transition:opacity .25s ease,transform .25s ease}#st.ok{color:#2e8b57}#st.err{color:#c94a4a}#st .fb-btn{margin-top:.6rem}.sp{width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;display:inline-block;animation:sp .6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+#st{min-height:1.4rem;color:var(--ac);font-size:.9rem;line-height:1.5;transition:opacity .25s ease,transform .25s ease}#st.ok{color:#2e8b57}#st.err{color:#c94a4a}#st .fb-row{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.65rem}#st .fb-btn{padding:.48rem 1rem;font-size:.78rem}.sp{width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;display:inline-block;animation:sp .6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 footer{text-align:center;padding:2rem 6vw;font-size:.82rem;color:var(--mut);border-top:1px solid var(--ln);background:var(--bg)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.bar,.introgv{display:none}}
@@ -214,14 +214,19 @@ pills('#cf',['All','Academic','Industry','Other'],function(){return cf},function
 addEventListener('keydown',function(e){if(e.key==='Escape'){closeP();closeM()}});
 /* contact */
 (function(){
-var CONTACT_EMAIL='iamgokulvanan@gmail.com',FORMSUBMIT_URL='https://formsubmit.co/ajax/'+CONTACT_EMAIL;
+var CONTACT_EMAIL='iamgokulvanan@gmail.com',CONTACT_WA='917397696240',WEB3FORMS_KEY='',FORMSUBMIT_URL='https://formsubmit.co/ajax/'+CONTACT_EMAIL;
 var f=$('#f'),fn=$('#fn'),fe=$('#fe'),fm=$('#fm'),fh=$('#fh'),fs=$('#fs'),st=$('#st'),sending=false,warmed=false,resetT;
 var btnIdle='Send Message <span aria-hidden="true">→</span>';
 function isEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
-function warm(){if(warmed||location.protocol==='file:')return;warmed=true;fetch('https://formsubmit.co/',{mode:'no-cors',cache:'no-store'}).catch(function(){})}
-function setStatus(msg,cls,mailtoArgs){
+function warm(){if(warmed||location.protocol==='file:')return;warmed=true;var u=WEB3FORMS_KEY?'https://api.web3forms.com/':'https://formsubmit.co/';fetch(u,{mode:'no-cors',cache:'no-store'}).catch(function(){})}
+function setStatus(msg,cls,args){
 st.className=cls||'';st.textContent=msg;
-if(mailtoArgs){st.appendChild(document.createElement('br'));var a=document.createElement('a');a.className='pill fb-btn';a.textContent='Send via Email App →';a.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Portfolio message from '+mailtoArgs.n)+'&body='+encodeURIComponent(mailtoArgs.b+'\n\nFrom: '+mailtoArgs.n+' ('+mailtoArgs.m+')');st.appendChild(a)}
+if(args){var row=document.createElement('div');row.className='fb-row';
+var sub='Portfolio message from '+args.n,txt=args.b+'\n\nFrom: '+args.n+' ('+args.m+')';
+var gm=document.createElement('a');gm.className='pill fb-btn';gm.target='_blank';gm.rel='noopener';gm.textContent='Send via Gmail →';gm.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(CONTACT_EMAIL)+'&su='+encodeURIComponent(sub)+'&body='+encodeURIComponent(txt);
+var em=document.createElement('a');em.className='pill fb-btn';em.textContent='Email App →';em.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(txt);
+var wa=document.createElement('a');wa.className='pill fb-btn';wa.target='_blank';wa.rel='noopener';wa.textContent='WhatsApp →';wa.href='https://wa.me/'+CONTACT_WA+'?text='+encodeURIComponent('Hi Gokul, I am '+args.n+' ('+args.m+').\n\n'+args.b);
+row.appendChild(gm);row.appendChild(em);row.appendChild(wa);st.appendChild(row)}
 }
 [fn,fe,fm].forEach(function(el){el.addEventListener('focus',warm,{once:true});el.addEventListener('input',function(){if(el.getAttribute('aria-invalid')==='true')el.removeAttribute('aria-invalid')})});
 f.onsubmit=function(e){
@@ -230,15 +235,15 @@ var n=fn.value.trim(),m=fe.value.trim(),b=fm.value.trim();
 fn.setAttribute('aria-invalid',!n);fe.setAttribute('aria-invalid',!isEmail(m));fm.setAttribute('aria-invalid',!b);
 if(!n||!isEmail(m)||!b){setStatus('Please enter your name, a valid email address, and a message.','err');(!n?fn:!isEmail(m)?fe:fm).focus();return}
 if(fh&&fh.value){f.reset();setStatus('✓ Message sent! Thank you — I will get back to you soon.','ok');return}
-if(location.protocol==='file:'){setStatus('Direct sending requires hosting over http:// or https:// (e.g. GitHub Pages or Vercel). You can still send via your email app:','err',{n:n,m:m,b:b});return}
+if(location.protocol==='file:'){setStatus('Direct sending requires hosting over http:// or https://. Use a quick option below:','err',{n:n,m:m,b:b});return}
 clearTimeout(resetT);sending=true;fs.disabled=true;fs.innerHTML='<span class="sp" aria-hidden="true"></span> Sending…';setStatus('Sending your message…','');
-var ac=window.AbortController?new AbortController():null,slowT=setTimeout(function(){if(sending)setStatus('Still sending in background — or send instantly via email app:','',{n:n,m:m,b:b})},2500),to=ac?setTimeout(function(){ac.abort()},9000):0,okSent=false;
-var payload=new URLSearchParams({name:n,email:m,message:b,_subject:'New Portfolio Message from '+n,_replyto:m,_template:'table',_captcha:'false',_url:location.href});
-fetch(FORMSUBMIT_URL,{
+var ac=window.AbortController?new AbortController():null,slowT=setTimeout(function(){if(sending)setStatus('Taking a moment — or send instantly via:','',{n:n,m:m,b:b})},3000),to=ac?setTimeout(function(){ac.abort()},20000):0,okSent=false;
+var url=WEB3FORMS_KEY?'https://api.web3forms.com/submit':FORMSUBMIT_URL;
+var payload=WEB3FORMS_KEY?{access_key:WEB3FORMS_KEY,name:n,email:m,message:b,subject:'New Portfolio Message from '+n}:{name:n,email:m,message:b,_subject:'New Portfolio Message from '+n,_replyto:m,_template:'table',_captcha:'false',_url:location.href};
+fetch(url,{
 method:'POST',
-headers:{'Accept':'application/json'},
-body:payload,
-keepalive:true,
+headers:{'Content-Type':'application/json','Accept':'application/json'},
+body:JSON.stringify(payload),
 signal:ac?ac.signal:undefined
 }).then(function(r){
 return r.json().catch(function(){return {}}).then(function(d){
@@ -255,7 +260,7 @@ return;
 throw new Error(d.message||'send_failed');
 });
 }).catch(function(){
-setStatus('Could not send directly right now. Please try again or send via your email app:','err',{n:n,m:m,b:b});
+setStatus('Direct email service is temporarily unreachable. Send your message instantly using one of these options:','err',{n:n,m:m,b:b});
 }).finally(function(){
 clearTimeout(slowT);clearTimeout(to);sending=false;fs.disabled=false;if(!okSent)fs.innerHTML=btnIdle;
 });
