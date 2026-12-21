@@ -352,7 +352,7 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  // 4. Web3Forms (signals client-side fallback if Cloudflare blocks server IP)
+  // 4. Web3Forms (signals client-side fallback immediately on 403/non-JSON)
   const web3Key = process.env.WEB3FORMS_KEY;
   if (web3Key) {
     try {
@@ -375,7 +375,7 @@ module.exports = async function handler(req, res) {
             replyto: email,
           }),
         },
-        7000
+        3500
       );
       const ct = r.headers.get('content-type') || '';
       if (r.status === 403 || !ct.includes('json')) {
@@ -436,7 +436,7 @@ module.exports = async function handler(req, res) {
           _url: sourceUrl,
         }),
       },
-      4500
+      3000
     );
     const data = await r.json().catch(() => ({}));
     if (r.ok && (data.success === true || data.success === 'true' || data.success === 'success')) {
