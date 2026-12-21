@@ -266,8 +266,8 @@ header.scrolled{
   padding-bottom:9px;
 }
 .logo{
-  font:600 1.45rem/1 var(--fd);text-decoration:none;letter-spacing:.14em;
-  display:inline-flex;align-items:center;gap:.55rem;flex:none;
+  font:600 1.12rem/1 var(--fd);text-decoration:none;letter-spacing:.11em;
+  display:inline-flex;align-items:center;gap:.6rem;flex:none;white-space:nowrap;
 }
 .logo-mark{
   width:36px;height:36px;border-radius:10px;
@@ -314,9 +314,12 @@ nav a.on{
   cursor:pointer;font:500 .8rem var(--fb);align-items:center;gap:.45rem;
 }
 .mb svg{width:16px;height:16px}
-@media(max-width:1040px){
-  nav a{padding:.48rem .72rem;font-size:.75rem}
+@media(max-width:1120px){
+  nav a{padding:.48rem .68rem;font-size:.74rem}
   .rt .pill{display:none}
+}
+@media(max-width:960px){
+  .logo-text{font-size:.98rem;letter-spacing:.08em}
 }
 @media(max-width:860px){
   .mb{display:inline-flex}
@@ -718,46 +721,39 @@ nav a.on{
 .sub-meta{font-size:.82rem;color:var(--mut)}
 
 .pg{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;
 }
 .proj-card{
   display:flex;flex-direction:column;
-  background:var(--card);border:1px solid var(--ln);border-radius:18px;
+  background:var(--card);border:1px solid var(--ln);border-radius:16px;
   overflow:hidden;box-shadow:var(--sh);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   transition:transform .38s var(--ease),border-color .35s ease,box-shadow .38s ease;
 }
 .proj-card:hover{
-  transform:translateY(-5px);border-color:var(--ac);box-shadow:var(--sh-lg);
-}
-.proj-card.featured{
-  grid-column:1 / -1;
-  display:grid;grid-template-columns:1.18fr .82fr;align-items:stretch;
+  transform:translateY(-4px);border-color:var(--ac);box-shadow:var(--sh-lg);
 }
 .proj-media{
   position:relative;display:flex;flex-direction:column;
   background:var(--bg2);border-bottom:1px solid var(--ln);overflow:hidden;cursor:pointer;
 }
-.proj-card.featured .proj-media{border-bottom:0;border-right:1px solid var(--ln)}
 .browser-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
-  padding:.58rem .9rem;
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.48rem .75rem;
   background:color-mix(in srgb,var(--bg) 82%,var(--bg2));
   border-bottom:1px solid var(--ln);
-  font:400 .72rem/1 var(--fb);color:var(--mut);flex:none;
+  font:400 .68rem/1 var(--fb);color:var(--mut);flex:none;
 }
-.b-dots{display:flex;gap:5px;flex:none}
-.b-dots i{width:8px;height:8px;border-radius:50%;background:var(--ln2)}
+.b-dots{display:flex;gap:4px;flex:none}
+.b-dots i{width:7px;height:7px;border-radius:50%;background:var(--ln2)}
 .b-url{
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  padding:.22rem .65rem;border-radius:99px;border:1px solid var(--ln);
-  background:var(--card);max-width:75%;font-size:.69rem;
+  padding:.18rem .55rem;border-radius:99px;border:1px solid var(--ln);
+  background:var(--card);max-width:78%;font-size:.66rem;
 }
 .proj-img-wrap{
-  position:relative;aspect-ratio:16/9.5;width:100%;overflow:hidden;background:#141210;
-  flex:1;
+  position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;background:#141210;
 }
-.proj-card.featured .proj-img-wrap{aspect-ratio:16/9.2;min-height:290px}
 .proj-img-wrap img{
   width:100%;height:100%;object-fit:cover;object-position:left top;display:block;
   transition:transform .65s var(--ease);
@@ -766,40 +762,41 @@ nav a.on{
 .proj-img-overlay{
   position:absolute;inset:0;
   background:linear-gradient(180deg,transparent 58%,rgba(15,13,12,.38));
-  pointer-events:none;opacity:.6;transition:opacity .35s ease;
+  pointer-events:none;opacity:.55;transition:opacity .35s ease;
 }
-.proj-card:hover .proj-img-overlay{opacity:.25}
+.proj-card:hover .proj-img-overlay{opacity:.2}
 
 .proj-body{
-  display:flex;flex-direction:column;gap:.85rem;padding:1.55rem 1.65rem 1.6rem;flex:1;
+  display:flex;flex-direction:column;gap:.65rem;padding:1.15rem 1.2rem 1.25rem;flex:1;
 }
 .proj-kicker{
-  display:inline-flex;align-items:center;gap:.45rem;
-  font:600 .69rem/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);
+  display:inline-flex;align-items:center;gap:.4rem;
+  font:600 .64rem/1.2 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--ac);
 }
-.proj-body h3{font-size:1.32rem;letter-spacing:.04em;color:var(--tx)}
-.proj-sub{font:500 .9rem/1.35 var(--fb);color:var(--tx2);margin-top:-.45rem}
-.proj-desc{font-size:.93rem;line-height:1.65;color:var(--mut);margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:.42rem;margin-top:.2rem}
+.proj-body h3{font-size:1.14rem;letter-spacing:.04em;color:var(--tx)}
+.proj-sub{font:500 .84rem/1.3 var(--fb);color:var(--tx2);margin-top:-.32rem}
+.proj-desc{font-size:.86rem;line-height:1.58;color:var(--mut);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:.36rem;margin-top:.15rem}
 .chips span{
-  border:1px solid var(--ln);padding:.26rem .68rem;border-radius:99px;
-  font:400 .75rem/1.2 var(--fb);color:var(--tx2);
+  border:1px solid var(--ln);padding:.22rem .58rem;border-radius:99px;
+  font:400 .71rem/1.2 var(--fb);color:var(--tx2);
   background:color-mix(in srgb,var(--bg) 52%,transparent);
 }
 .proj-actions{
-  display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-top:auto;padding-top:.65rem;
+  display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:auto;padding-top:.55rem;
 }
+.proj-actions .pill.sm{min-height:34px;padding:.42rem .85rem;font-size:.74rem}
 
 /* creative showcase */
 .creative-card{
-  display:grid;grid-template-columns:.88fr 1.12fr;gap:0;
-  border:1px solid var(--ln2);border-radius:20px;overflow:hidden;
+  display:grid;grid-template-columns:340px 1fr;gap:0;max-width:860px;
+  border:1px solid var(--ln2);border-radius:16px;overflow:hidden;
   background:linear-gradient(135deg,#12100e 0%,#1a1511 100%);
-  color:#f5ede3;box-shadow:var(--sh-lg);
+  color:#f5ede3;box-shadow:var(--sh);
 }
 .creative-media{
   position:relative;display:grid;place-items:center;background:#050505;
-  overflow:hidden;min-height:260px;cursor:pointer;
+  overflow:hidden;aspect-ratio:16/10;cursor:pointer;height:100%;
 }
 .creative-media img{
   width:100%;height:100%;object-fit:cover;object-position:center;display:block;
@@ -807,12 +804,12 @@ nav a.on{
 }
 .creative-card:hover .creative-media img{transform:scale(1.05)}
 .creative-body{
-  padding:clamp(1.6rem,3.5vw,2.6rem);
-  display:flex;flex-direction:column;justify-content:center;gap:1rem;
+  padding:1.4rem 1.75rem;
+  display:flex;flex-direction:column;justify-content:center;gap:.7rem;
 }
 .creative-body .proj-kicker{color:#e7c698}
-.creative-body h3{font-size:clamp(1.45rem,2.4vw,1.9rem);color:#f5ede3}
-.creative-body p{color:#c9bcb0;margin:0;font-size:.97rem;line-height:1.7}
+.creative-body h3{font-size:1.3rem;color:#f5ede3}
+.creative-body p{color:#c9bcb0;margin:0;font-size:.89rem;line-height:1.6}
 .creative-body .chips span{
   color:#e9dccb;border-color:rgba(231,198,152,.26);background:rgba(231,198,152,.07);
 }
@@ -822,13 +819,13 @@ nav a.on{
   background:linear-gradient(135deg,#e7c698,#c9985a);color:#17120e;border-color:transparent;
 }
 
-@media(max-width:940px){
+@media(max-width:1040px){
+  .pg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
   .pg{grid-template-columns:1fr}
-  .proj-card.featured{grid-template-columns:1fr}
-  .proj-card.featured .proj-media{border-right:0;border-bottom:1px solid var(--ln)}
-  .proj-card.featured .proj-img-wrap{min-height:0}
-  .creative-card{grid-template-columns:1fr}
-  .creative-media{aspect-ratio:16/9;min-height:0}
+  .creative-card{grid-template-columns:1fr;max-width:100%}
+  .creative-media{aspect-ratio:16/9}
 }
 
 /* certificates carousel */
@@ -1088,13 +1085,21 @@ input::placeholder,textarea::placeholder{color:var(--mut);opacity:.78}
 [aria-invalid="true"]{border-color:var(--err)!important;box-shadow:0 0 0 3px rgba(185,60,60,.12)!important}
 .ferr{display:block;min-height:.95rem;font-size:.76rem;color:var(--err);margin-top:.28rem}
 #st{
-  min-height:1.4rem;color:var(--ac);font-size:.9rem;line-height:1.5;
+  font-size:.87rem;line-height:1.55;color:var(--ac);
   transition:opacity .25s ease;
 }
-#st.ok{color:var(--ok)}
-#st.err{color:var(--err)}
-#st .fb-row{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.65rem}
-#st .fb-btn{min-height:36px;padding:.45rem .95rem;font-size:.78rem}
+#st:empty{display:none}
+#st.ok,#st.err,#st.warn,#st.info{
+  padding:.85rem 1rem;border-radius:12px;border:1px solid var(--ln2);
+  background:color-mix(in srgb,var(--bg) 60%,transparent);
+}
+#st.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+#st.err{color:var(--err);border-color:color-mix(in srgb,var(--err) 40%,transparent);background:color-mix(in srgb,var(--err) 9%,transparent)}
+#st.warn{color:var(--tx);border-color:color-mix(in srgb,var(--ac) 45%,transparent);background:var(--ac-soft)}
+#st.info{color:var(--tx2);border-color:var(--ln2)}
+#st .fb-row{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.75rem}
+#st .fb-btn{min-height:36px;padding:.45rem .95rem;font-size:.78rem;color:var(--tx);border-color:var(--ln2)}
+#st .fb-btn:hover{border-color:var(--ac);color:var(--ac);background:var(--ac-soft)}
 .sp{
   width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;
   border-radius:50%;display:inline-block;animation:sp .6s linear infinite;
@@ -1179,7 +1184,7 @@ footer{
 <header id="hdr">
   <a class="logo" href="#home" aria-label="Gokul Vanan – home">
     <span class="logo-mark" aria-hidden="true">GV</span>
-    <span class="logo-text">Gokul</span>
+    <span class="logo-text">Gokul Vanan</span>
   </a>
   <nav id="nv" aria-label="Main navigation">
     <a href="#home">Home</a>
@@ -1637,27 +1642,6 @@ footer{
   var JOURNEY=[
     {
       k:'Achievement',
-      d:'2 Nov 2026',
-      t:'Child Safety Ambassador',
-      o:'Young Indians · Project Masoom (CII)',
-      p:'Recognized as a Child Safety Ambassador contributing to awareness and advocacy under Project Masoom.'
-    },
-    {
-      k:'Achievement',
-      d:'Jul–Oct 2026',
-      t:'Cyber Security and Privacy — Elite',
-      o:'NPTEL · IIT Madras',
-      p:'Completed the 12-week proctored certification course with an Elite badge and consolidated score of 78%.'
-    },
-    {
-      k:'Achievement',
-      d:'Jan–Apr 2026',
-      t:'Cloud Computing — Elite',
-      o:'NPTEL · IIT Kharagpur',
-      p:'Earned an Elite certification with a consolidated score of 71%, strengthening core cloud architecture fundamentals.'
-    },
-    {
-      k:'Achievement',
       d:'2026',
       t:'UrbanNex AI — Smart India Hackathon 2026',
       o:'Problem #26124 · Civic Infrastructure Prototype',
@@ -1813,8 +1797,7 @@ footer{
       t:['AI','YOLOv8','GIS Mapping','Smart City','Web'],
       u:'https://urban-nex-ai.vercel.app/',
       g:'https://github.com/iamgokulvanan/UrbanNex-Ai',
-      im:'assets/projects/urbannex-ai.jpg',
-      featured:true
+      im:'assets/projects/urbannex-ai.jpg'
     },
     {
       n:'TravelMate AI',
@@ -2244,9 +2227,9 @@ footer{
       }
       clearTimeout(resetT);sending=true;fs.disabled=true;
       fs.innerHTML='<span class="sp" aria-hidden="true"></span> Sending…';
-      setStatus('Sending your message…','');
+      setStatus('Sending your message…','info');
       var slowT=setTimeout(function(){
-        if(sending)setStatus('Still sending — or deliver instantly via:','',{n:n,m:m,b:b});
+        if(sending)setStatus('Still connecting to the email server — or send immediately using one of these options:','info',{n:n,m:m,b:b});
       },4500),okSent=false;
       var base={name:n,email:m,message:b,_honey:fh?fh.value:'',_url:location.href};
       var primaryUrl=WEB3FORMS_KEY?'https://api.web3forms.com/submit':'/api/contact';
@@ -2260,24 +2243,28 @@ footer{
         if(d.message&&/activat/i.test(d.message))return res;
         if(d.provider&&d.provider!=='formsubmit')throw new Error(d.message||'send_failed');
         if(WEB3FORMS_KEY)throw new Error(d.message||'send_failed');
+        if(d.code==='upstream_timeout'){
+          var errT=new Error('relay_timeout');errT.code='relay_timeout';throw errT;
+        }
         return postJson(FORMSUBMIT_URL,{name:n,email:m,message:b,_subject:'New Portfolio Message from '+n,_replyto:m,_template:'table',_captcha:'false',_url:location.href},6500);
       }).then(function(res){
         var d=res.data||{};
         if(res.ok&&(d.success===true||d.success==='true'||d.success==='success')){
           okSent=true;f.reset();
           [[fn,en],[fe,ee],[fm,em]].forEach(function(pair){pair[0].removeAttribute('aria-invalid');pair[1].textContent=''});
-          setStatus('✓ Message sent! Thank you, '+n+' — your details have been emailed to me.','ok');
+          setStatus('✓ Message sent successfully! Thank you, '+n+' — your details have been delivered to '+CONTACT_EMAIL+'.','ok');
           fs.innerHTML='Sent ✓';
-          resetT=setTimeout(function(){fs.innerHTML=btnIdle},2000);
+          resetT=setTimeout(function(){fs.innerHTML=btnIdle},2200);
           return;
         }
         if(d.message&&/activat/i.test(d.message)){
-          setStatus('One-time setup needed: FormSubmit sent an activation email to '+CONTACT_EMAIL+'. Open that email and click "Activate Form" to receive messages directly.','err',{n:n,m:m,b:b});
+          setStatus('One-time setup needed: please open the activation email sent to '+CONTACT_EMAIL+' and click "Activate Form". Until then, send via:','warn',{n:n,m:m,b:b});
           return;
         }
         throw new Error(d.message||'send_failed');
-      }).catch(function(){
-        setStatus('Direct email service is temporarily unreachable. Send your message instantly using one of these options:','err',{n:n,m:m,b:b});
+      }).catch(function(err){
+        if(window.console&&console.warn)console.warn('[Contact form]',err&&err.message?err.message:err);
+        setStatus('Automated email delivery is currently unavailable. Please use one of the instant options below to reach '+CONTACT_EMAIL+':','warn',{n:n,m:m,b:b});
       }).finally(function(){
         clearTimeout(slowT);sending=false;fs.disabled=false;if(!okSent)fs.innerHTML=btnIdle;
       });
