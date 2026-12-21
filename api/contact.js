@@ -43,7 +43,16 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ success: false, message: 'Method not allowed' });
   }
 
-  const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+  let body = {};
+  if (typeof req.body === 'string') {
+    try {
+      body = JSON.parse(req.body || '{}');
+    } catch (_) {
+      return res.status(400).json({ success: false, message: 'Invalid JSON payload.' });
+    }
+  } else {
+    body = req.body || {};
+  }
   const name = String(body.name || '').trim();
   const email = String(body.email || '').trim();
   const message = String(body.message || '').trim();
