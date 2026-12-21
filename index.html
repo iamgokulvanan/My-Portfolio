@@ -4,16 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gokul Vanan A | Full Stack Web Developer &amp; UI/UX Designer</title>
-<meta name="description" content="Portfolio of Gokul Vanan A: B.Tech Information Technology student, Full Stack Web Developer, and UI/UX Designer building modern web and AI applications.">
+<meta name="description" content="Portfolio of Gokul Vanan A: B.Tech Information Technology student, Full Stack Web Developer, UI/UX Designer, AI enthusiast, and Creative Media designer.">
+<link rel="canonical" href="https://iamgokulvanan-portfolio.vercel.app/">
 <meta name="theme-color" content="#0f0d0c" id="meta-theme">
-<meta property="og:title" content="Gokul Vanan A — Creating Beyond Limits">
-<meta property="og:description" content="Full Stack Web Developer &amp; UI/UX Designer building responsive web applications and AI-powered digital experiences.">
+<meta property="og:title" content="Gokul Vanan A — Full Stack Developer, UI/UX &amp; AI Portfolio">
+<meta property="og:description" content="Full Stack Web Developer &amp; UI/UX Designer building responsive web applications, AI-powered solutions, and creative digital experiences.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iamgokulvanan-portfolio.vercel.app/">
 <meta property="og:image" content="https://iamgokulvanan-portfolio.vercel.app/assets/projects/3d-portfolio.jpg">
+<meta property="og:image:alt" content="Portfolio preview of Gokul Vanan A">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gokul Vanan A | Full Stack Web Developer &amp; UI/UX Designer">
-<meta name="twitter:description" content="Full Stack Web Developer &amp; UI/UX Designer building modern web and AI applications.">
+<meta name="twitter:description" content="Web Development, UI/UX Design, AI, and Creative Media portfolio of Gokul Vanan A.">
+<meta name="twitter:image" content="https://iamgokulvanan-portfolio.vercel.app/assets/projects/3d-portfolio.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Gokul Vanan A",
+  "url": "https://iamgokulvanan-portfolio.vercel.app/",
+  "image": "https://iamgokulvanan-portfolio.vercel.app/assets/profile-studio.jpg",
+  "email": "mailto:iamgokulvanan@gmail.com",
+  "jobTitle": "Full Stack Web Developer & UI/UX Designer",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Hindusthan College of Engineering and Technology, Coimbatore"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/iamgokulvanan",
+    "https://github.com/iamgokulvanan",
+    "https://www.instagram.com/minion.visuals",
+    "https://www.freelancer.in/u/iamgokulvanan"
+  ]
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141110'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23e8c89e' stroke-opacity='.55' stroke-width='1.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='27' font-weight='600' letter-spacing='1' fill='%23e8c89e'%3EGV%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/profile-studio.jpg" type="image/jpeg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -652,52 +676,60 @@ nav a.on{
 
 /* skills */
 .sk-grid{
-  display:grid;grid-template-columns:repeat(12,1fr);gap:1.3rem;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;
 }
 .sk-card{
-  grid-column:span 6;
-  background:var(--card);border:1px solid var(--ln);border-radius:18px;
-  padding:1.75rem;box-shadow:var(--sh);
+  background:var(--card);border:1px solid var(--ln);border-radius:16px;
+  padding:1.45rem 1.45rem 1.55rem;box-shadow:var(--sh);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  transition:border-color .35s ease,transform .35s var(--ease),box-shadow .35s ease;
+  display:flex;flex-direction:column;
+  transition:border-color .3s ease,transform .3s var(--ease),box-shadow .3s ease;
 }
 .sk-card:hover{border-color:var(--ln2);transform:translateY(-3px);box-shadow:var(--sh-lg)}
-.sk-card.wide{grid-column:span 12}
-.sk-head{
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  margin-bottom:1.35rem;padding-bottom:.95rem;border-bottom:1px solid var(--ln);
+.sk-tools-bar{
+  margin-top:1.25rem;
+  background:var(--card);border:1px solid var(--ln);border-radius:14px;
+  padding:1.05rem 1.4rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 }
-.sk-head-l{display:flex;align-items:center;gap:.85rem}
+.sk-tools-bar strong{
+  font:600 .78rem/1 var(--fd);letter-spacing:.12em;text-transform:uppercase;color:var(--ac);
+}
+.sk-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  margin-bottom:1.15rem;padding-bottom:.85rem;border-bottom:1px solid var(--ln);
+}
+.sk-head-l{display:flex;align-items:center;gap:.75rem}
 .sk-icon{
-  width:40px;height:40px;border-radius:12px;
+  width:38px;height:38px;border-radius:11px;
   background:var(--ac-soft);border:1px solid var(--ln);
   display:grid;place-items:center;color:var(--ac);flex:none;
 }
-.sk-icon svg{width:20px;height:20px}
-.sk-head h3{font-size:1.06rem;letter-spacing:.05em}
-.sk-head small{display:block;font:400 .78rem var(--fb);color:var(--mut);margin-top:.15rem}
+.sk-icon svg{width:19px;height:19px}
+.sk-head h3{font-size:.98rem;letter-spacing:.04em}
+.sk-head small{display:block;font:400 .74rem var(--fb);color:var(--mut);margin-top:.12rem}
 .sk-list{
   list-style:none;margin:0;padding:0;
-  display:flex;flex-wrap:wrap;gap:.65rem;
+  display:flex;flex-wrap:wrap;gap:.55rem;
 }
 .sk-pill{
-  display:inline-flex;align-items:center;gap:.55rem;
-  padding:.58rem .95rem;border-radius:11px;
+  display:inline-flex;align-items:center;gap:.48rem;
+  padding:.5rem .82rem;border-radius:10px;
   border:1px solid var(--ln);
   background:color-mix(in srgb,var(--bg) 56%,transparent);
-  color:var(--tx);font:400 .87rem/1.2 var(--fb);
-  transition:transform .24s var(--ease),border-color .24s ease,background .24s ease,color .24s ease;
+  color:var(--tx);font:400 .83rem/1.2 var(--fb);
+  transition:transform .22s var(--ease),border-color .22s ease,background .22s ease;
 }
 .sk-pill:hover{
   transform:translateY(-2px);border-color:var(--ac);background:var(--ac-soft);
 }
 .sk-pill .ic{
-  width:20px;height:20px;display:grid;place-items:center;color:var(--ac);flex:none;
+  width:18px;height:18px;display:grid;place-items:center;color:var(--ac);flex:none;
 }
-.sk-pill .ic svg{width:17px;height:17px}
+.sk-pill .ic svg{width:16px;height:16px}
 .sk-note{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
-  margin-top:2rem;
+  margin-top:1.9rem;
 }
 .more{
   display:inline-flex;align-items:center;gap:.45rem;
@@ -706,8 +738,11 @@ nav a.on{
   transition:gap .25s ease;
 }
 .more:hover{gap:.75rem}
-@media(max-width:900px){
-  .sk-card{grid-column:span 12}
+@media(max-width:1040px){
+  .sk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .sk-grid{grid-template-columns:1fr}
 }
 
 /* projects */
@@ -779,6 +814,12 @@ nav a.on{
 .proj-body h3{font-size:1.14rem;letter-spacing:.04em;color:var(--tx)}
 .proj-sub{font:500 .84rem/1.3 var(--fb);color:var(--tx2);margin-top:-.32rem}
 .proj-desc{font-size:.86rem;line-height:1.58;color:var(--mut);margin:0}
+.proj-contrib{
+  font-size:.8rem;line-height:1.48;color:var(--tx2);margin:0;
+  padding:.55rem .72rem;border-radius:9px;
+  background:var(--ac-soft);border-left:2px solid var(--ac);
+}
+.proj-contrib b{color:var(--ac);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:.36rem;margin-top:.15rem}
 .chips span{
   border:1px solid var(--ln);padding:.22rem .58rem;border-radius:99px;
@@ -884,6 +925,16 @@ nav a.on{
   padding:.22rem .58rem;border-radius:99px;border:1px solid var(--ln);
   background:var(--ac-soft);
 }
+.cert-btn{
+  display:inline-flex;align-items:center;gap:.35rem;margin-top:.7rem;
+  padding:.4rem .85rem;border-radius:99px;
+  border:1px solid var(--ln2);background:transparent;color:var(--ac);
+  font:500 .74rem/1 var(--fb);letter-spacing:.03em;cursor:pointer;
+  transition:background .22s ease,border-color .22s ease,color .22s ease;
+}
+.cert-btn:hover{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.cd.sd2 .cert-btn{display:none}
+.cd .im{cursor:pointer}
 .cd.act{
   transform:scale(1.06);z-index:3;
   border-color:color-mix(in srgb,var(--ac) 58%,transparent);
@@ -1230,11 +1281,12 @@ footer{
         <div class="hero-badge"><span class="dot" aria-hidden="true"></span> B.Tech IT · Coimbatore, India</div>
         <div class="hi">Hi, I'm</div>
         <h1 aria-label="Gokul Vanan"><span><b>Gokul Vanan</b></span></h1>
-        <div class="role">Full Stack Web Developer <span class="sep">|</span> UI/UX Designer</div>
-        <p class="tag">Turning ideas into immersive digital experiences.</p>
+        <div class="role">Full Stack Web Developer <span class="sep">·</span> UI/UX Designer <span class="sep">·</span> AI &amp; Creative Media</div>
+        <p class="tag">Crafting responsive web applications, intuitive interfaces, AI-powered solutions, and cinematic visual content.</p>
         <div class="btns">
-          <a class="pill f mag" href="#projects">Explore My Work <span aria-hidden="true">→</span></a>
-          <a class="pill mag" href="resume.html" target="_blank" rel="noopener">View Resume <span aria-hidden="true">↗</span></a>
+          <a class="pill f mag" href="#projects">View Projects <span aria-hidden="true">→</span></a>
+          <a class="pill mag" href="resume.html" target="_blank" rel="noopener">Download Resume <span aria-hidden="true">↗</span></a>
+          <a class="pill gh mag" href="#contact">Contact Me</a>
         </div>
         <div class="hero-meta">
           <div><b>Class of 2028</b><span>B.Tech IT · HICET</span></div>
@@ -1351,6 +1403,7 @@ footer{
         <p>Technical, AI, UI/UX, and creative tools I work with to ship real-world projects.</p>
       </div>
       <div class="sk-grid rv" id="skgrid"></div>
+      <div class="sk-tools-bar rv" id="sktools"></div>
       <div class="sk-note rv">
         <a class="more" href="#projects">See these skills in action <span aria-hidden="true">→</span></a>
         <a class="more" href="#certificates">View supporting certifications <span aria-hidden="true">→</span></a>
@@ -1468,6 +1521,11 @@ footer{
                 <input type="email" id="fe" name="email" placeholder="you@example.com" autocomplete="email" required>
                 <span class="ferr" id="ee" role="alert"></span>
               </div>
+            </div>
+            <div class="field">
+              <label for="fsub">Subject</label>
+              <input type="text" id="fsub" name="subject" placeholder="Project inquiry, internship, or collaboration" required>
+              <span class="ferr" id="esub" role="alert"></span>
             </div>
             <div class="field">
               <label for="fm">Your Message</label>
@@ -1731,20 +1789,43 @@ footer{
 
   var SKILL_CATS=[
     {
-      title:'Technical & Full-Stack',
-      sub:'Languages, frameworks & databases',
-      icon:ICONS.code,
-      wide:true,
+      title:'Programming Languages',
+      sub:'Core languages & logic',
+      icon:ICONS.terminal,
       items:[
-        ['Python',ICONS.py],['Java',ICONS.braces],['JavaScript',ICONS.code],['C',ICONS.terminal],
+        ['Python',ICONS.py],['Java',ICONS.braces],['JavaScript',ICONS.code],['C',ICONS.terminal]
+      ]
+    },
+    {
+      title:'Frontend Development',
+      sub:'Responsive & interactive UIs',
+      icon:ICONS.globe,
+      items:[
         ['HTML & CSS',ICONS.globe],['React.js',ICONS.react],['TypeScript',ICONS.braces],
-        ['Tailwind CSS',ICONS.layers],['FastAPI',ICONS.bolt],['Node.js',ICONS.cpu],
+        ['Tailwind CSS',ICONS.layers],['3D Web Design',ICONS.cube]
+      ]
+    },
+    {
+      title:'Backend Development',
+      sub:'APIs, servers & databases',
+      icon:ICONS.db,
+      items:[
+        ['FastAPI',ICONS.bolt],['Node.js',ICONS.cpu],
         ['MongoDB',ICONS.db],['PostgreSQL',ICONS.db],['Supabase',ICONS.db]
       ]
     },
     {
-      title:'AI, ML & Computer Vision',
-      sub:'Intelligent features & automation',
+      title:'UI/UX Design',
+      sub:'Wireframing, interfaces & branding',
+      icon:ICONS.figma,
+      items:[
+        ['UI/UX Design',ICONS.layers],['Figma',ICONS.figma],['Graphic Design',ICONS.design],
+        ['Poster Design',ICONS.img],['Thumbnail Design',ICONS.img],['Logo Design',ICONS.spark]
+      ]
+    },
+    {
+      title:'AI & Automation',
+      sub:'Intelligent workflows & vision',
       icon:ICONS.ai,
       items:[
         ['AI & ML',ICONS.cpu],['Prompt Engineering',ICONS.prompt],
@@ -1752,27 +1833,8 @@ footer{
       ]
     },
     {
-      title:'Development & Deployment Tools',
-      sub:'Version control, IDEs & hosting',
-      icon:ICONS.tools,
-      items:[
-        ['Git & GitHub',ICONS.git],['VS Code',ICONS.code],
-        ['Vercel',ICONS.tri],['Render',ICONS.cloud]
-      ]
-    },
-    {
-      title:'UI/UX & Visual Design',
-      sub:'Interfaces, branding & 3D web',
-      icon:ICONS.design,
-      items:[
-        ['UI/UX Design',ICONS.layers],['3D Web Design',ICONS.cube],['Figma',ICONS.figma],
-        ['Graphic Design',ICONS.design],['Poster Design',ICONS.img],
-        ['Thumbnail Design',ICONS.img],['Logo Design',ICONS.spark]
-      ]
-    },
-    {
-      title:'Creative Media & Editing',
-      sub:'Video, photo & post-production suite',
+      title:'Video Editing & Graphic Design',
+      sub:'Post-production & visual media',
       icon:ICONS.media,
       items:[
         ['Video Editing',ICONS.film],['Photo Editing',ICONS.img],
@@ -1783,14 +1845,25 @@ footer{
     }
   ];
 
+  var SKILL_TOOLS=[
+    ['Git & GitHub',ICONS.git],['VS Code',ICONS.code],
+    ['Vercel',ICONS.tri],['Render',ICONS.cloud]
+  ];
+
   $('#skgrid').innerHTML=SKILL_CATS.map(function(cat){
-    return '<article class="sk-card'+(cat.wide?' wide':'')+'">'+
+    return '<article class="sk-card">'+
       '<div class="sk-head"><div class="sk-head-l"><span class="sk-icon" aria-hidden="true">'+cat.icon+'</span>'+
       '<div><h3>'+cat.title+'</h3><small>'+cat.sub+'</small></div></div></div>'+
       '<ul class="sk-list">'+cat.items.map(function(it){
         return '<li class="sk-pill"><span class="ic" aria-hidden="true">'+it[1]+'</span><span>'+it[0]+'</span></li>';
       }).join('')+'</ul></article>';
   }).join('');
+
+  $('#sktools').innerHTML=
+    '<strong>Tools &amp; Deployment</strong>'+
+    '<ul class="sk-list">'+SKILL_TOOLS.map(function(it){
+      return '<li class="sk-pill"><span class="ic" aria-hidden="true">'+it[1]+'</span><span>'+it[0]+'</span></li>';
+    }).join('')+'</ul>';
 
   /* ---------- Projects ---------- */
   var P=[
@@ -1800,6 +1873,7 @@ footer{
       s:'Smart urban intelligence network',
       host:'urban-nex-ai.vercel.app',
       d:'An AI-powered urban monitoring platform built to improve infrastructure monitoring and public safety through real-time detection and municipal command dashboards.',
+      contrib:'Integrated YOLOv8 road hazard detection, GIS incident mapping, and role-based municipal dashboards.',
       h:[
         'Integrated YOLOv8 for automated road hazard detection',
         'Implemented GIS mapping to visualize detected incidents across corridors',
@@ -1816,6 +1890,7 @@ footer{
       s:'AI-powered travel planner',
       host:'travel-mate-ai-beryl.vercel.app',
       d:'Full-stack travel planner generating personalized itineraries based on destination, budget, and user preferences with an intelligent Gemini-powered assistant.',
+      contrib:'Built the React/FastAPI full-stack app, Gemini API chatbot, trip & budget modules, and Vercel/Render deployment.',
       h:[
         'Integrated Google Gemini API for tailored recommendations and chatbot guidance',
         'Built responsive trip management and budget estimation modules',
@@ -1831,6 +1906,7 @@ footer{
       s:'Interactive 3D portfolio website',
       host:'iamgokulvanan.vercel.app',
       d:'A responsive 3D interactive portfolio showcasing professional profile, technical skills, projects, and achievements in an immersive environment.',
+      contrib:'Designed and developed the responsive 3D interactive UI/UX, project showcase, certificates, and resume access.',
       h:[
         'Crafted interactive 3D elements paired with modern UI/UX design',
         'Integrated project showcases, certifications, contact details, and resume access',
@@ -1847,6 +1923,7 @@ footer{
     kicker:'Creative Studio · Instagram',
     s:'Video editing, design & visual aesthetics',
     d:'My dedicated Instagram creative page where I publish video edits, poster designs, thumbnails, photo manipulations, and visual storytelling experiments.',
+    contrib:'Directed video editing, posters, thumbnails, photo retouching, and visual branding across tools.',
     t:['Video Editing','Photo Editing','Graphic Design','Poster Design','Thumbnail Design','Logo Design'],
     u:'https://www.instagram.com/minion.visuals',
     im:'assets/projects/minion-visuals.jpg',
@@ -1875,6 +1952,7 @@ footer{
         '<h3>'+p.n+'</h3>'+
         '<div class="proj-sub">'+p.s+'</div>'+
         '<p class="proj-desc">'+p.d+'</p>'+
+        (p.contrib?'<p class="proj-contrib"><b>My Contribution:</b> '+p.contrib+'</p>':'')+
         '<div class="chips">'+p.t.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div>'+
         '<div class="proj-actions">'+
           '<a class="pill f sm" href="'+p.u+'" target="_blank" rel="noopener">Live Demo '+extIcon()+'</a>'+
@@ -1901,6 +1979,7 @@ footer{
         '<span class="proj-kicker">'+PN.kicker+'</span>'+
         '<h3>'+PN.n+'</h3>'+
         '<p>'+PN.d+'</p>'+
+        (PN.contrib?'<p class="proj-contrib" style="background:rgba(231,198,152,.08);color:#e9dccb"><b style="color:#e7c698">My Contribution:</b> '+PN.contrib+'</p>':'')+
         '<div class="chips">'+PN.t.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div>'+
         '<div class="proj-actions">'+
           '<a class="pill f sm" href="'+PN.u+'" target="_blank" rel="noopener">Visit @minion.visuals '+extIcon()+'</a>'+
@@ -1927,6 +2006,7 @@ footer{
         '<div class="ov-shot"><img src="'+p.im+'" alt="'+p.n+' full preview"></div>'+
         '<div class="ov-side">'+
           '<h3>Overview</h3><p style="color:var(--tx2)">'+p.d+'</p>'+
+          (p.contrib?'<h3>My Contribution</h3><p class="proj-contrib" style="margin-bottom:1rem">'+p.contrib+'</p>':'')+
           '<h3>Key Highlights</h3><ul>'+p.h.map(function(pt){return'<li>'+pt+'</li>'}).join('')+'</ul>'+
           '<h3>'+(isCreative?'Creative Disciplines':'Technologies Used')+'</h3>'+
           '<div class="chips" style="margin-bottom:1.6rem">'+p.t.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div>'+
@@ -2011,18 +2091,23 @@ footer{
     L.forEach(function(c,idx){
       var d=(idx-ci+n)%n;
       var rel=d===0?0:d===1?1:d===n-1?-1:9;
-      var b=document.createElement('button');
-      b.type='button';
+      var b=document.createElement('div');
+      b.setAttribute('role','group');
       b.dataset.i=String(idx);
       b.className='cd'+(showAll?'':rel===0?' act':Math.abs(rel)===1&&n>1?' sd2':' hid');
       if(!showAll)b.style.order=rel===0?1:rel===1?2:0;
       b.setAttribute('aria-label',c.n+', '+c.o+', '+c.d);
       b.innerHTML=
         '<span class="im"><img src="'+c.im+'" alt="'+c.n+' certificate" loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Inspect ↗</span></span>'+
-        '<span class="cp"><span class="cp-cat">'+c.c+'</span><b>'+c.n+'</b><small>'+c.o+' · '+c.d+'</small>'+(c.x?'<span class="extra">'+c.x+'</span>':'')+'</span>';
-      b.addEventListener('click',function(){
-        if(showAll||rel===0)openM(idx,b);
+        '<span class="cp"><span class="cp-cat">'+c.c+'</span><b>'+c.n+'</b><small>'+c.o+' · '+c.d+'</small>'+(c.x?'<span class="extra">'+c.x+'</span>':'')+
+        '<button type="button" class="cert-btn">View Certificate ↗</button></span>';
+      b.querySelector('.im').addEventListener('click',function(){
+        if(showAll||rel===0)openM(idx,b.querySelector('.cert-btn'));
         else{ci=idx;drawC(true)}
+      });
+      b.querySelector('.cert-btn').addEventListener('click',function(e){
+        e.stopPropagation();
+        openM(idx,e.currentTarget);
       });
       car.appendChild(b);
     });
@@ -2185,8 +2270,8 @@ footer{
   /* ---------- Contact Form (preserved delivery logic) ---------- */
   (function(){
     var CONTACT_EMAIL='iamgokulvanan@gmail.com',CONTACT_WA='917397696240',WEB3FORMS_KEY='',FORMSUBMIT_URL='https://formsubmit.co/ajax/'+CONTACT_EMAIL;
-    var f=$('#f'),fn=$('#fn'),fe=$('#fe'),fm=$('#fm'),fh=$('#fh'),fs=$('#fs'),st=$('#st');
-    var en=$('#en'),ee=$('#ee'),em=$('#em');
+    var f=$('#f'),fn=$('#fn'),fe=$('#fe'),fsub=$('#fsub'),fm=$('#fm'),fh=$('#fh'),fs=$('#fs'),st=$('#st');
+    var en=$('#en'),ee=$('#ee'),esub=$('#esub'),em=$('#em');
     var sending=false,warmed=false,resetT;
     var btnIdle='Send Message <span aria-hidden="true">→</span>';
     function isEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
@@ -2198,10 +2283,10 @@ footer{
       st.className=cls||'';st.textContent=msg;
       if(args){
         var row=document.createElement('div');row.className='fb-row';
-        var sub='Portfolio message from '+args.n,txt=args.b+'\n\nFrom: '+args.n+' ('+args.m+')';
+        var sub=args.s||'Portfolio message from '+args.n,txt='Subject: '+sub+'\n\n'+args.b+'\n\nFrom: '+args.n+' ('+args.m+')';
         var gm=document.createElement('a');gm.className='pill fb-btn';gm.target='_blank';gm.rel='noopener';gm.textContent='Send via Gmail →';gm.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(CONTACT_EMAIL)+'&su='+encodeURIComponent(sub)+'&body='+encodeURIComponent(txt);
         var ea=document.createElement('a');ea.className='pill fb-btn';ea.textContent='Email App →';ea.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(txt);
-        var wa=document.createElement('a');wa.className='pill fb-btn';wa.target='_blank';wa.rel='noopener';wa.textContent='WhatsApp →';wa.href='https://wa.me/'+CONTACT_WA+'?text='+encodeURIComponent('Hi Gokul, I am '+args.n+' ('+args.m+').\n\n'+args.b);
+        var wa=document.createElement('a');wa.className='pill fb-btn';wa.target='_blank';wa.rel='noopener';wa.textContent='WhatsApp →';wa.href='https://wa.me/'+CONTACT_WA+'?text='+encodeURIComponent('Hi Gokul, I am '+args.n+' ('+args.m+').\nSubject: '+sub+'\n\n'+args.b);
         row.appendChild(gm);row.appendChild(ea);row.appendChild(wa);st.appendChild(row);
       }
     }
@@ -2211,7 +2296,7 @@ footer{
         .then(function(r){return r.json().catch(function(){return {}}).then(function(d){return{ok:r.ok,data:d}})})
         .finally(function(){clearTimeout(to)});
     }
-    [[fn,en],[fe,ee],[fm,em]].forEach(function(pair){
+    [[fn,en],[fe,ee],[fsub,esub],[fm,em]].forEach(function(pair){
       var el=pair[0],err=pair[1];
       el.addEventListener('focus',warm,{once:true});
       el.addEventListener('input',function(){
@@ -2223,32 +2308,33 @@ footer{
     });
     f.addEventListener('submit',function(e){
       e.preventDefault();if(sending)return;
-      var n=fn.value.trim(),m=fe.value.trim(),b=fm.value.trim();
-      var badN=n.length<2,badE=!isEmail(m),badM=b.length<2;
+      var n=fn.value.trim(),m=fe.value.trim(),s=fsub.value.trim(),b=fm.value.trim();
+      var badN=n.length<2,badE=!isEmail(m),badS=s.length<2,badM=b.length<2;
       fn.setAttribute('aria-invalid',String(badN));en.textContent=badN?'Please enter your name (at least 2 characters).':'';
       fe.setAttribute('aria-invalid',String(badE));ee.textContent=badE?'Please enter a valid email address.':'';
+      fsub.setAttribute('aria-invalid',String(badS));esub.textContent=badS?'Please enter a subject.':'';
       fm.setAttribute('aria-invalid',String(badM));em.textContent=badM?'Please enter your message.':'';
-      if(badN||badE||badM){
+      if(badN||badE||badS||badM){
         setStatus('Please fix the highlighted fields above.','err');
-        (badN?fn:badE?fe:fm).focus();return;
+        (badN?fn:badE?fe:badS?fsub:fm).focus();return;
       }
       if(fh&&fh.value){f.reset();return}
       if(location.protocol==='file:'){
-        setStatus('Failed to send message. Please try again.','err',{n:n,m:m,b:b});return;
+        setStatus('Failed to send message. Please try again.','err',{n:n,m:m,s:s,b:b});return;
       }
       clearTimeout(resetT);sending=true;fs.disabled=true;
       fs.innerHTML='<span class="sp" aria-hidden="true"></span> Sending...';
       setStatus('Sending...','info');
       var okSent=false,emailSubject='New Portfolio Contact Message - Gokul Vanan';
-      var base={name:n,email:m,message:b,_honey:fh?fh.value:'',_url:location.href};
+      var base={name:n,email:m,subject:s,message:b,_honey:fh?fh.value:'',_url:location.href};
       var primaryUrl=WEB3FORMS_KEY?'https://api.web3forms.com/submit':'/api/contact';
-      var primaryBody=WEB3FORMS_KEY?{access_key:WEB3FORMS_KEY,name:n,email:m,message:b,subject:emailSubject,replyto:m}:base;
+      var primaryBody=WEB3FORMS_KEY?{access_key:WEB3FORMS_KEY,name:n,email:m,message:'Subject: '+s+'\n\n'+b,subject:emailSubject,replyto:m}:base;
       postJson(primaryUrl,primaryBody,12000).then(function(res){
         var d=res.data||{};
         if(res.ok&&(d.success===true||d.success==='true'||d.success==='success'))return res;
         if(d.code==='rate_limited'||d.code==='validation_error')return res;
         if(d.fallback==='web3forms_client'&&d.accessKey){
-          return postJson('https://api.web3forms.com/submit',{access_key:d.accessKey,name:n,email:m,message:d.formattedMessage||b,subject:d.subject||emailSubject,replyto:m},10000);
+          return postJson('https://api.web3forms.com/submit',{access_key:d.accessKey,name:n,email:m,message:d.formattedMessage||('Subject: '+s+'\n\n'+b),subject:d.subject||emailSubject,replyto:m},10000);
         }
         if(d.message&&/activat/i.test(d.message))return res;
         if(d.provider&&d.provider!=='formsubmit')throw new Error(d.message||'send_failed');
@@ -2257,12 +2343,12 @@ footer{
           var errT=new Error('relay_timeout');errT.code='relay_timeout';throw errT;
         }
         var sentAt=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST';
-        return postJson(FORMSUBMIT_URL,{'Visitor Name':n,'Visitor Email':m,Message:b,'Submission Date':sentAt,_subject:emailSubject,_replyto:m,_template:'table',_captcha:'false',_url:location.href},6500);
+        return postJson(FORMSUBMIT_URL,{'Visitor Name':n,'Visitor Email':m,Subject:s,Message:b,'Submission Date':sentAt,_subject:emailSubject,_replyto:m,_template:'table',_captcha:'false',_url:location.href},6500);
       }).then(function(res){
         var d=res.data||{};
         if(res.ok&&(d.success===true||d.success==='true'||d.success==='success')){
           okSent=true;f.reset();
-          [[fn,en],[fe,ee],[fm,em]].forEach(function(pair){pair[0].removeAttribute('aria-invalid');pair[1].textContent=''});
+          [[fn,en],[fe,ee],[fsub,esub],[fm,em]].forEach(function(pair){pair[0].removeAttribute('aria-invalid');pair[1].textContent=''});
           setStatus('Message sent successfully! Thank you for contacting me.','ok');
           fs.innerHTML='Sent ✓';
           resetT=setTimeout(function(){fs.innerHTML=btnIdle},2200);
@@ -2277,13 +2363,13 @@ footer{
           return;
         }
         if(d.message&&/activat/i.test(d.message)){
-          setStatus('Failed to send message. Please try again.','err',{n:n,m:m,b:b});
+          setStatus('Failed to send message. Please try again.','err',{n:n,m:m,s:s,b:b});
           return;
         }
         throw new Error(d.message||'send_failed');
       }).catch(function(err){
         if(window.console&&console.warn)console.warn('[Contact form]',err&&err.message?err.message:err);
-        setStatus('Failed to send message. Please try again.','err',{n:n,m:m,b:b});
+        setStatus('Failed to send message. Please try again.','err',{n:n,m:m,s:s,b:b});
       }).finally(function(){
         sending=false;fs.disabled=false;if(!okSent)fs.innerHTML=btnIdle;
       });

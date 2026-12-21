@@ -43,20 +43,22 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function buildEmailText({ name, email, message, sentAt }) {
+function buildEmailText({ name, email, subject, message, sentAt }) {
   return [
     'New Contact Form Submission',
     '',
     `Visitor Name: ${name}`,
     `Visitor Email: ${email}`,
+    `Subject: ${subject}`,
     `Message: ${message}`,
     `Submission Date: ${sentAt}`,
   ].join('\n');
 }
 
-function buildEmailHtml({ name, email, message, sourceUrl, sentAt }) {
+function buildEmailHtml({ name, email, subject, message, sourceUrl, sentAt }) {
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
+  const safeSubject = escapeHtml(subject);
   const safeMessage = escapeHtml(message).replace(/\r?\n/g, '<br>');
   const safeUrl = escapeHtml(sourceUrl);
   const safeDate = escapeHtml(sentAt);
@@ -80,6 +82,10 @@ function buildEmailHtml({ name, email, message, sourceUrl, sentAt }) {
           <tr>
             <td style="padding:10px 0;border-bottom:1px solid #eee4d8;font-size:13px;color:#66574a;font-weight:600;">Visitor Email</td>
             <td style="padding:10px 0;border-bottom:1px solid #eee4d8;font-size:14px;"><a href="mailto:${safeEmail}" style="color:#8b5723;text-decoration:none;">${safeEmail}</a></td>
+          </tr>
+          <tr>
+            <td style="padding:10px 0;border-bottom:1px solid #eee4d8;font-size:13px;color:#66574a;font-weight:600;">Subject</td>
+            <td style="padding:10px 0;border-bottom:1px solid #eee4d8;font-size:14px;color:#201812;">${safeSubject}</td>
           </tr>
           <tr>
             <td style="padding:10px 0;border-bottom:1px solid #eee4d8;font-size:13px;color:#66574a;font-weight:600;">Submission Date</td>
@@ -161,6 +167,7 @@ module.exports = async function handler(req, res) {
 
   const name = String(body.name || '').trim().slice(0, 120);
   const email = String(body.email || '').trim().slice(0, 180);
+  const visitorSubject = String(body.subject || 'Portfolio Inquiry').trim().slice(0, 160) || 'Portfolio Inquiry';
   const message = String(body.message || '').trim().slice(0, 5000);
   const honey = String(body._honey || '').trim();
   const sourceUrl = String(body._url || 'https://iamgokulvanan-portfolio.vercel.app/').slice(0, 300);
@@ -175,7 +182,7 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({
       success: false,
       code: 'validation_error',
-      message: 'Please enter a valid name, email address, and message.',
+      message: 'Please enter a valid name, email address, subject, and message.',
     });
   }
 
@@ -195,8 +202,8 @@ module.exports = async function handler(req, res) {
     dateStyle: 'medium',
     timeStyle: 'short',
   }) + ' IST';
-  const text = buildEmailText({ name, email, message, sentAt });
-  const html = buildEmailHtml({ name, email, message, sourceUrl, sentAt });
+  const text = buildEmailText({ name, email, subject: visitorSubject, message, sentAt });
+  const html = buildEmailHtml({ name, email, subject: visitorSubject, message, sourceUrl, sentAt });
 
   // 1. Resend (recommended: free tier, instant delivery to iamgokulvanan@gmail.com)
   const resendKey = process.env.RESEND_API_KEY;
@@ -258,6 +265,7 @@ module.exports = async function handler(req, res) {
           from_email: email,
           reply_to: email,
           subject: EMAIL_SUBJECT,
+          visitor_subject: visitorSubject,
           message,
           submission_date: sentAt,
           formatted_message: text,
@@ -418,6 +426,7 @@ module.exports = async function handler(req, res) {
         body: JSON.stringify({
           'Visitor Name': name,
           'Visitor Email': email,
+          Subject: visitorSubject,
           Message: message,
           'Submission Date': sentAt,
           _subject: EMAIL_SUBJECT,
