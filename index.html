@@ -2224,32 +2224,31 @@ footer{
     f.addEventListener('submit',function(e){
       e.preventDefault();if(sending)return;
       var n=fn.value.trim(),m=fe.value.trim(),b=fm.value.trim();
-      var badN=!n,badE=!isEmail(m),badM=!b;
-      fn.setAttribute('aria-invalid',String(badN));en.textContent=badN?'Please enter your name.':'';
+      var badN=n.length<2,badE=!isEmail(m),badM=b.length<2;
+      fn.setAttribute('aria-invalid',String(badN));en.textContent=badN?'Please enter your name (at least 2 characters).':'';
       fe.setAttribute('aria-invalid',String(badE));ee.textContent=badE?'Please enter a valid email address.':'';
-      fm.setAttribute('aria-invalid',String(badM));em.textContent=badM?'Please enter a message.':'';
+      fm.setAttribute('aria-invalid',String(badM));em.textContent=badM?'Please enter your message.':'';
       if(badN||badE||badM){
         setStatus('Please fix the highlighted fields above.','err');
         (badN?fn:badE?fe:fm).focus();return;
       }
-      if(fh&&fh.value){f.reset();setStatus('✓ Message sent! Thank you — I will get back to you soon.','ok');return}
+      if(fh&&fh.value){f.reset();return}
       if(location.protocol==='file:'){
-        setStatus('Direct sending requires hosting over http:// or https://. Use a quick option below:','err',{n:n,m:m,b:b});return;
+        setStatus('Failed to send message. Please try again.','err',{n:n,m:m,b:b});return;
       }
       clearTimeout(resetT);sending=true;fs.disabled=true;
-      fs.innerHTML='<span class="sp" aria-hidden="true"></span> Sending…';
-      setStatus('Sending your message…','info');
-      var slowT=setTimeout(function(){
-        if(sending)setStatus('Still connecting to the email server — or send immediately using one of these options:','info',{n:n,m:m,b:b});
-      },4500),okSent=false;
+      fs.innerHTML='<span class="sp" aria-hidden="true"></span> Sending...';
+      setStatus('Sending...','info');
+      var okSent=false,emailSubject='New Portfolio Contact Message - Gokul Vanan';
       var base={name:n,email:m,message:b,_honey:fh?fh.value:'',_url:location.href};
       var primaryUrl=WEB3FORMS_KEY?'https://api.web3forms.com/submit':'/api/contact';
-      var primaryBody=WEB3FORMS_KEY?{access_key:WEB3FORMS_KEY,name:n,email:m,message:b,subject:'New Portfolio Message from '+n,replyto:m}:base;
-      postJson(primaryUrl,primaryBody,11000).then(function(res){
+      var primaryBody=WEB3FORMS_KEY?{access_key:WEB3FORMS_KEY,name:n,email:m,message:b,subject:emailSubject,replyto:m}:base;
+      postJson(primaryUrl,primaryBody,12000).then(function(res){
         var d=res.data||{};
         if(res.ok&&(d.success===true||d.success==='true'||d.success==='success'))return res;
+        if(d.code==='rate_limited'||d.code==='validation_error')return res;
         if(d.fallback==='web3forms_client'&&d.accessKey){
-          return postJson('https://api.web3forms.com/submit',{access_key:d.accessKey,name:n,email:m,message:b,subject:'New Portfolio Message from '+n,replyto:m},10000);
+          return postJson('https://api.web3forms.com/submit',{access_key:d.accessKey,name:n,email:m,message:d.formattedMessage||b,subject:d.subject||emailSubject,replyto:m},10000);
         }
         if(d.message&&/activat/i.test(d.message))return res;
         if(d.provider&&d.provider!=='formsubmit')throw new Error(d.message||'send_failed');
@@ -2257,27 +2256,36 @@ footer{
         if(d.code==='upstream_timeout'){
           var errT=new Error('relay_timeout');errT.code='relay_timeout';throw errT;
         }
-        return postJson(FORMSUBMIT_URL,{name:n,email:m,message:b,_subject:'New Portfolio Message from '+n,_replyto:m,_template:'table',_captcha:'false',_url:location.href},6500);
+        var sentAt=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST';
+        return postJson(FORMSUBMIT_URL,{'Visitor Name':n,'Visitor Email':m,Message:b,'Submission Date':sentAt,_subject:emailSubject,_replyto:m,_template:'table',_captcha:'false',_url:location.href},6500);
       }).then(function(res){
         var d=res.data||{};
         if(res.ok&&(d.success===true||d.success==='true'||d.success==='success')){
           okSent=true;f.reset();
           [[fn,en],[fe,ee],[fm,em]].forEach(function(pair){pair[0].removeAttribute('aria-invalid');pair[1].textContent=''});
-          setStatus('✓ Message sent successfully! Thank you, '+n+' — your details have been delivered to '+CONTACT_EMAIL+'.','ok');
+          setStatus('Message sent successfully! Thank you for contacting me.','ok');
           fs.innerHTML='Sent ✓';
           resetT=setTimeout(function(){fs.innerHTML=btnIdle},2200);
           return;
         }
+        if(d.code==='rate_limited'){
+          setStatus('Too many messages sent. Please wait a few minutes and try again.','warn');
+          return;
+        }
+        if(d.code==='validation_error'){
+          setStatus(d.message||'Please fix the highlighted fields above.','err');
+          return;
+        }
         if(d.message&&/activat/i.test(d.message)){
-          setStatus('One-time setup needed: please open the activation email sent to '+CONTACT_EMAIL+' and click "Activate Form". Until then, send via:','warn',{n:n,m:m,b:b});
+          setStatus('Failed to send message. Please try again.','err',{n:n,m:m,b:b});
           return;
         }
         throw new Error(d.message||'send_failed');
       }).catch(function(err){
         if(window.console&&console.warn)console.warn('[Contact form]',err&&err.message?err.message:err);
-        setStatus('Automated email delivery is currently unavailable. Please use one of the instant options below to reach '+CONTACT_EMAIL+':','warn',{n:n,m:m,b:b});
+        setStatus('Failed to send message. Please try again.','err',{n:n,m:m,b:b});
       }).finally(function(){
-        clearTimeout(slowT);sending=false;fs.disabled=false;if(!okSent)fs.innerHTML=btnIdle;
+        sending=false;fs.disabled=false;if(!okSent)fs.innerHTML=btnIdle;
       });
     });
   })();
