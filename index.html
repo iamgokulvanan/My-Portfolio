@@ -1074,6 +1074,16 @@ input:focus,textarea:focus{
   background:var(--card-solid);
   box-shadow:0 0 0 3px var(--ac-soft);
 }
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill{
+  -webkit-text-fill-color:var(--tx);
+  -webkit-box-shadow:0 0 0 1000px var(--card-solid) inset;
+  box-shadow:0 0 0 1000px var(--card-solid) inset;
+  caret-color:var(--tx);
+  transition:background-color 9999s ease-out 0s;
+}
 input::placeholder,textarea::placeholder{color:var(--mut);opacity:.78}
 [aria-invalid="true"]{border-color:var(--err)!important;box-shadow:0 0 0 3px rgba(185,60,60,.12)!important}
 .ferr{display:block;min-height:.95rem;font-size:.76rem;color:var(--err);margin-top:.28rem}
@@ -2237,15 +2247,20 @@ footer{
       setStatus('Sending your message…','');
       var slowT=setTimeout(function(){
         if(sending)setStatus('Still sending — or deliver instantly via:','',{n:n,m:m,b:b});
-      },3500),okSent=false;
+      },4500),okSent=false;
       var base={name:n,email:m,message:b,_honey:fh?fh.value:'',_url:location.href};
       var primaryUrl=WEB3FORMS_KEY?'https://api.web3forms.com/submit':'/api/contact';
-      var primaryBody=WEB3FORMS_KEY?{access_key:WEB3FORMS_KEY,name:n,email:m,message:b,subject:'New Portfolio Message from '+n}:base;
-      postJson(primaryUrl,primaryBody,16000).then(function(res){
-        if(res.ok&&(res.data.success===true||res.data.success==='true'||res.data.success==='success'))return res;
-        if(res.data&&res.data.message&&/activat/i.test(res.data.message))return res;
-        if(WEB3FORMS_KEY)throw new Error(res.data.message||'send_failed');
-        return postJson(FORMSUBMIT_URL,{name:n,email:m,message:b,_subject:'New Portfolio Message from '+n,_replyto:m,_template:'table',_captcha:'false',_url:location.href},14000);
+      var primaryBody=WEB3FORMS_KEY?{access_key:WEB3FORMS_KEY,name:n,email:m,message:b,subject:'New Portfolio Message from '+n,replyto:m}:base;
+      postJson(primaryUrl,primaryBody,11000).then(function(res){
+        var d=res.data||{};
+        if(res.ok&&(d.success===true||d.success==='true'||d.success==='success'))return res;
+        if(d.fallback==='web3forms_client'&&d.accessKey){
+          return postJson('https://api.web3forms.com/submit',{access_key:d.accessKey,name:n,email:m,message:b,subject:'New Portfolio Message from '+n,replyto:m},10000);
+        }
+        if(d.message&&/activat/i.test(d.message))return res;
+        if(d.provider&&d.provider!=='formsubmit')throw new Error(d.message||'send_failed');
+        if(WEB3FORMS_KEY)throw new Error(d.message||'send_failed');
+        return postJson(FORMSUBMIT_URL,{name:n,email:m,message:b,_subject:'New Portfolio Message from '+n,_replyto:m,_template:'table',_captcha:'false',_url:location.href},6500);
       }).then(function(res){
         var d=res.data||{};
         if(res.ok&&(d.success===true||d.success==='true'||d.success==='success')){
