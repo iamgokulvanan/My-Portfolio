@@ -221,7 +221,7 @@ module.exports = async function handler(req, res) {
             html,
           }),
         },
-        8000
+        7000
       );
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.id) {
@@ -277,7 +277,7 @@ module.exports = async function handler(req, res) {
           },
           body: JSON.stringify(payload),
         },
-        8000
+        7000
       );
       if (r.ok) {
         return res.status(200).json({ success: true, provider: 'emailjs' });
@@ -322,7 +322,7 @@ module.exports = async function handler(req, res) {
             textContent: text,
           }),
         },
-        8000
+        7000
       );
       const data = await r.json().catch(() => ({}));
       if (r.ok && (data.messageId || r.status === 201 || r.status === 200)) {
@@ -367,7 +367,7 @@ module.exports = async function handler(req, res) {
             replyto: email,
           }),
         },
-        8000
+        7000
       );
       const ct = r.headers.get('content-type') || '';
       if (r.status === 403 || !ct.includes('json')) {
@@ -427,7 +427,7 @@ module.exports = async function handler(req, res) {
           _url: sourceUrl,
         }),
       },
-      7500
+      4500
     );
     const data = await r.json().catch(() => ({}));
     if (r.ok && (data.success === true || data.success === 'true' || data.success === 'success')) {
@@ -440,7 +440,7 @@ module.exports = async function handler(req, res) {
       message: data.message || `FormSubmit returned status ${r.status}`,
     });
   } catch (err) {
-    return res.status(504).json({
+    return res.status(503).json({
       success: false,
       provider: 'formsubmit',
       code: 'upstream_timeout',
