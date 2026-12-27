@@ -759,7 +759,7 @@ nav a.on{
 .sub-meta{font-size:.82rem;color:var(--mut)}
 
 .pg{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem;
 }
 .proj-card{
   display:flex;flex-direction:column;
@@ -1915,6 +1915,24 @@ footer{
       t:['HTML','CSS','JavaScript','React','3D Web Design','UI/UX'],
       u:'https://iamgokulvanan.vercel.app/',
       im:'assets/projects/3d-portfolio.jpg'
+    },
+    {
+      n:'Java Chat',
+      kicker:'Real-Time Messaging · Full-Stack',
+      s:'Fast, private cross-device chat application',
+      host:'java-chat-application-2kl0.onrender.com',
+      d:'A real-time private messaging web application built for fast, seamless chat across phones, tablets, and desktops with instant delivery, custom chat themes, and private groups.',
+      contrib:'Built the Java backend, authentication with persistent secure sessions, rich media messaging, and Docker/Render deployment.',
+      h:[
+        'Swipe to reply, edit, delete, and forward messages in real time',
+        'Supports voice notes, photos, videos, documents, custom themes, and private groups',
+        'Persistent secure sessions, read receipts, and PBKDF2 password hashing deployed with Docker on Render'
+      ],
+      t:['Java','HTML','MySQL','JDBC','Docker','Render'],
+      u:'https://java-chat-application-2kl0.onrender.com/',
+      g:'https://github.com/iamgokulvanan/Java-Chat',
+      im:'assets/projects/java-chat.jpg',
+      op:'center center'
     }
   ];
 
@@ -1945,7 +1963,7 @@ footer{
     el.innerHTML=
       '<div class="proj-media" role="button" tabindex="0" aria-label="View details for '+p.n+'">'+
         '<div class="browser-bar"><span class="b-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="b-url">'+p.host+'</span><span aria-hidden="true" style="width:28px"></span></div>'+
-        '<div class="proj-img-wrap"><img src="'+p.im+'" alt="'+p.n+' interface preview" loading="lazy" decoding="async"><div class="proj-img-overlay" aria-hidden="true"></div></div>'+
+        '<div class="proj-img-wrap"><img src="'+p.im+'" alt="'+p.n+' interface preview" loading="lazy" decoding="async" style="object-position:'+(p.op||'left top')+'"><div class="proj-img-overlay" aria-hidden="true"></div></div>'+
       '</div>'+
       '<div class="proj-body">'+
         '<span class="proj-kicker">'+p.kicker+'</span>'+
